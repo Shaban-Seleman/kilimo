@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+
+  --color-primary: #1B4332;
+  --color-accent: #D9ED92;
+  --color-surface: #F8F9FA;
+  --color-border: #E9ECEF;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-surface text-gray-900 antialiased;
+  }
+  
+  h1, h2, h3, .serif {
+    @apply font-serif;
+  }
+}
+
+.mobile-container {
+  @apply max-w-md mx-auto min-h-screen bg-white shadow-xl relative flex flex-col;
+}
+
+.bottom-nav {
+  @apply fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-border px-6 py-3 flex justify-between items-center z-50;
+}
+
+.nav-item {
+  @apply flex flex-col items-center gap-1 text-gray-400 transition-colors;
+}
+
+.nav-item.active {
+  @apply text-primary;
+}
+
+.card {
+  @apply bg-white border border-border rounded-2xl p-4 transition-all hover:shadow-md;
+}
+
+.btn-primary {
+  @apply bg-primary text-white px-6 py-3 rounded-xl font-semibold transition-transform active:scale-95 flex items-center justify-center gap-2;
+}
+
+.btn-outline {
+  @apply border border-primary text-primary px-6 py-3 rounded-xl font-semibold transition-transform active:scale-95 flex items-center justify-center gap-2;
+}
+
+.badge {
+  @apply px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider;
+}
+
+.glass {
+  @apply bg-white/80 backdrop-blur-md border border-white/20;
+}
